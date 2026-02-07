@@ -1,43 +1,31 @@
 import { PerformanceMetric, WebVitals } from '../types/index.js';
 
-/**
- * Generate random Web Vitals metrics
- */
 function generateWebVitals(): WebVitals {
   return {
-    lcp: Math.random() * 3000 + 1000, // 1000-4000ms
-    fid: Math.random() * 200 + 50, // 50-250ms
-    cls: Math.random() * 0.3, // 0-0.3
-    fcp: Math.random() * 2000 + 800, // 800-2800ms
-    ttfb: Math.random() * 1500 + 500, // 500-2000ms
+    lcp: Math.random() * 3000 + 1000,
+    inp: Math.random() * 400 + 50,
+    cls: Math.random() * 0.3,
+    fcp: Math.random() * 2000 + 800,
+    ttfb: Math.random() * 1500 + 500,
   };
 }
 
-/**
- * Calculate overall performance score based on Web Vitals
- */
 function calculateScore(metrics: WebVitals): number {
   let score = 100;
 
-  // LCP scoring (40 points)
   if (metrics.lcp > 4000) score -= 40;
   else if (metrics.lcp > 2500) score -= 20;
   else if (metrics.lcp > 2000) score -= 10;
 
-  // FID scoring (30 points)
-  if (metrics.fid > 300) score -= 30;
-  else if (metrics.fid > 100) score -= 15;
+  if (metrics.inp > 500) score -= 30;
+  else if (metrics.inp > 200) score -= 15;
 
-  // CLS scoring (30 points)
   if (metrics.cls > 0.25) score -= 30;
   else if (metrics.cls > 0.1) score -= 15;
 
   return Math.max(0, score);
 }
 
-/**
- * Generate a single mock performance metric
- */
 export function generateMockMetric(): PerformanceMetric {
   const metrics = generateWebVitals();
   const userAgents = [
@@ -59,13 +47,10 @@ export function generateMockMetric(): PerformanceMetric {
   };
 }
 
-/**
- * Generate multiple mock metrics
- */
 export function generateMockMetrics(count: number): PerformanceMetric[] {
   const metrics: PerformanceMetric[] = [];
   const now = Date.now();
-  const interval = 60000; // 1 minute between each metric
+  const interval = 60000;
 
   for (let i = 0; i < count; i++) {
     const timestamp = now - (count - i) * interval;
@@ -77,9 +62,6 @@ export function generateMockMetrics(count: number): PerformanceMetric[] {
   return metrics;
 }
 
-/**
- * Simulate trend by adjusting metrics slightly
- */
 export function adjustMetricForTrend(
   baseMetric: PerformanceMetric,
   trend: 'improving' | 'stable' | 'degrading'
@@ -92,7 +74,7 @@ export function adjustMetricForTrend(
 
   newMetric.metrics = {
     lcp: baseMetric.metrics.lcp * factor,
-    fid: baseMetric.metrics.fid * factor,
+    inp: baseMetric.metrics.inp * factor,
     cls: baseMetric.metrics.cls * (trend === 'improving' ? 0.9 : trend === 'degrading' ? 1.1 : 1.0),
     fcp: baseMetric.metrics.fcp * factor,
     ttfb: baseMetric.metrics.ttfb * factor,
